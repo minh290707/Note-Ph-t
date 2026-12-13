@@ -1,1 +1,1111 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>The Train 1881 - Quản Lý Vi Phạm & Phạt Nhân Viên</title>
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            train: {
+              red: '#E52932',
+              crimson: '#8B1115',
+              wine: '#2D070B',
+              obsidian: '#120709',
+              cream: '#F7EFE1',
+              gold: '#F3CB69',
+              amber: '#FF7A2F',
+              card: 'rgba(46, 12, 17, 0.88)',
+              border: 'rgba(243, 203, 105, 0.28)'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            display: ['Oswald', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      color: #F7EFE1;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #120709;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(165, 22, 28, 0.46) 0%, rgba(36, 9, 13, 0.35) 45%, rgba(18, 7, 9, 0.98) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cline x1='4' y1='0' x2='4' y2='24' stroke='%23F7EFE1' stroke-width='1.2' opacity='0.05'/%3E%3Cline x1='18' y1='0' x2='18' y2='24' stroke='%23F7EFE1' stroke-width='1.2' opacity='0.05'/%3E%3Crect x='1' y='9' width='20' height='2.5' fill='%23F7EFE1' opacity='0.05'/%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat-y;
+      background-position: top center, right 6px top 0;
+      background-size: 100% 100%, 22px 24px;
+      background-attachment: fixed;
+    }
 
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .header-glass {
+      background: linear-gradient(145deg, rgba(56, 14, 20, 0.94) 0%, rgba(28, 8, 11, 0.96) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(243, 203, 105, 0.45);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 245, 220, 0.15);
+    }
+
+    .neon-led-red {
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #ff3b42;
+      text-shadow: 0 0 8px rgba(255, 40, 50, 0.85), 0 0 18px rgba(229, 41, 50, 0.55);
+    }
+
+    .gold-foil {
+      background: linear-gradient(180deg, #FFF9E6 0%, #F8D872 48%, #DBA132 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #F8D872;
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(84, 21, 29, 0.85) 0%, rgba(42, 11, 15, 0.92) 55%, rgba(28, 8, 11, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 203, 105, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.12);
+      transition: all 0.18s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(243, 203, 105, 0.55);
+    }
+
+    .staff-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(247, 239, 225, 0.18);
+      transition: all 0.16s ease;
+    }
+
+    .staff-chip.selected {
+      background: linear-gradient(135deg, rgba(229, 41, 50, 0.35) 0%, rgba(139, 17, 21, 0.65) 100%);
+      border-color: #F3CB69;
+      box-shadow: 0 0 14px rgba(243, 203, 105, 0.3);
+    }
+
+    .modern-sheet {
+      background:
+        radial-gradient(circle at 85% 0%, rgba(229, 41, 50, 0.22) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(44, 14, 19, 0.98) 0%, rgba(18, 7, 9, 0.99) 100%);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      border-top: 1.5px solid rgba(243, 203, 105, 0.55);
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.88);
+    }
+
+    .sheet-open {
+      transform: translateY(0%) !important;
+      visibility: visible !important;
+    }
+
+    .sheet-closed {
+      transform: translateY(100%) !important;
+      visibility: hidden !important;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="month"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.5) saturate(3) hue-rotate(5deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-24 min-h-screen selection:bg-train-red selection:text-white">
+
+  <!-- HEADER CHÍNH + ĐỒNG HỒ THỜI GIAN THỰC GÓC TRÊN BÊN PHẢI -->
+  <header class="sticky top-0 z-30 pt-2.5 pb-2 px-3 bg-gradient-to-b from-[#120709] via-[#120709]/95 to-transparent">
+    <div class="max-w-4xl mx-auto header-glass rounded-2xl p-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo & Tên thương hiệu -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="relative shrink-0">
+            <img src="logo.png" alt="The Train 1881" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-full object-cover ring-2 ring-[#F3CB69]/85 shadow-lg">
+            <div style="display:none" class="w-12 h-12 rounded-full bg-gradient-to-br from-[#E52932] to-[#8B1115] ring-2 ring-[#F3CB69]/85 items-center justify-center font-display font-bold text-sm text-[#F3CB69]">1881</div>
+          </div>
+          <div class="min-w-0">
+            <h1 class="neon-led-red text-lg sm:text-xl leading-none truncate">THE TRAIN 1881</h1>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F3CB69] mt-1 truncate">Kỷ Luật & Phạt Nội Bộ</p>
+          </div>
+        </div>
+
+        <!-- Đồng hồ thời gian thực cả giây ở góc trên bên phải -->
+        <div class="shrink-0 text-right bg-black/45 border border-[#F3CB69]/35 rounded-xl px-3 py-1.5 shadow-inner">
+          <div id="live-clock-time" class="font-mono font-extrabold text-base sm:text-lg text-[#F3CB69] tracking-wider leading-none">
+            00:00:00
+          </div>
+          <div id="live-clock-date" class="text-[10px] font-semibold text-[#F7EFE1]/75 mt-1 leading-none">
+            --/--/----
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh hành động nhanh: Ghi phạt nhanh | Thêm NV | Xuất Google Trang tính -->
+      <div class="grid grid-cols-12 gap-2 mt-3.5">
+        <button type="button" onclick="openRecordModal()" class="col-span-6 sm:col-span-6 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-train-red/35 flex items-center justify-center gap-1.5 border border-[#F3CB69]/40 transition-all">
+          <span class="text-base leading-none">＋</span> Ghi lỗi / Phạt nhanh
+        </button>
+
+        <button type="button" onclick="openStaffModal()" class="col-span-3 sm:col-span-3 py-2.5 px-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.98] text-[#F7EFE1] font-bold text-xs border border-[#F3CB69]/30 flex items-center justify-center gap-1 transition-all">
+          <span>👤</span> <span class="truncate">+ Nhân viên</span>
+        </button>
+
+        <button type="button" onclick="openExportModal()" class="col-span-3 sm:col-span-3 py-2.5 px-2 rounded-xl bg-[#F3CB69]/20 hover:bg-[#F3CB69]/30 active:scale-[0.98] text-[#F3CB69] font-extrabold text-xs border border-[#F3CB69]/50 flex items-center justify-center gap-1 transition-all">
+          <span>📊</span> <span class="truncate">GG Sheet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 pt-2 space-y-4">
+
+    <!-- BỘ LỌC THỜI GIAN (THÁNG / NGÀY) & TÌM KIẾM -->
+    <section class="glass-card p-3.5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">📅 Kỳ thống kê</span>
+          <button type="button" onclick="resetFiltersToCurrentMonth()" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-[#F7EFE1]/80 border border-white/15">Tháng này</button>
+        </div>
+        <div class="text-xs font-bold text-[#F7EFE1]/85">
+          Tổng quỹ phạt kỳ lọc: <span id="total-period-fine" class="text-sm font-extrabold text-[#F3CB69]">0₫</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#F7EFE1]/60 mb-1">Theo Tháng</label>
+          <input type="month" id="filter-month" onchange="onMonthFilterChange()" class="w-full px-2.5 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/30 text-xs font-bold text-[#F7EFE1] focus:outline-none focus:border-[#F3CB69]">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#F7EFE1]/60 mb-1">Lọc theo Ngày (tùy chọn)</label>
+          <div class="relative flex items-center">
+            <input type="date" id="filter-date" onchange="onDateFilterChange()" class="w-full px-2.5 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/30 text-xs font-bold text-[#F7EFE1] focus:outline-none focus:border-[#F3CB69]">
+            <button type="button" id="clear-date-btn" onclick="clearDateFilter()" class="hidden absolute right-7 text-[10px] bg-train-red text-white px-1.5 py-0.5 rounded font-bold" title="Xóa lọc ngày">✕</button>
+          </div>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1">
+          <label class="block text-[10px] font-bold uppercase text-[#F7EFE1]/60 mb-1">Tìm tên NV / Lỗi / Ghi chú</label>
+          <input type="text" id="filter-search" onkeyup="renderDashboard()" placeholder="Nhập từ khóa..." class="w-full px-3 py-2 rounded-xl bg-black/45 border border-[#F3CB69]/30 text-xs text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69]">
+        </div>
+      </div>
+    </section>
+
+    <!-- TỔNG HỢP TIỀN PHẠT TỪNG NHÂN VIÊN -->
+    <section>
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">👥 Tổng tiền phạt từng nhân viên</h2>
+        <span id="staff-filter-hint" class="text-[11px] text-[#F7EFE1]/60">Chạm vào thẻ để lọc theo người</span>
+      </div>
+      <div id="staff-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <!-- Render động danh sách tổng hợp từng nhân viên -->
+      </div>
+    </section>
+
+    <!-- LỊCH SỬ GHI NHẬN LỖI VI PHẠM -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">📋 Lịch sử vi phạm</h2>
+          <span id="record-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-train-red/25 text-[#FF8589] border border-train-red/40">0 bản ghi</span>
+        </div>
+        <button type="button" id="clear-staff-filter-btn" onclick="setStaffFilter('ALL')" class="hidden text-[11px] font-bold text-[#F3CB69] underline">Xem tất cả NV</button>
+      </div>
+
+      <div id="records-list" class="space-y-2.5">
+        <!-- Render động các biên bản vi phạm -->
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================
+       MODAL 1: GHI LỖI / PHẠT NHANH (TÍCH NHIỀU NHÂN VIÊN + SỬA LỖI)
+       ======================================================= -->
+  <div id="record-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden" onclick="closeRecordModal()"></div>
+  <div id="record-sheet" class="modern-sheet fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto sheet-closed transition-transform duration-300 max-h-[93vh] overflow-y-auto no-scrollbar">
+    <div class="p-5 space-y-4">
+      <!-- Thanh kéo & Tiêu đề -->
+      <div class="flex items-center justify-between border-b border-[#F3CB69]/25 pb-3">
+        <div>
+          <span id="record-modal-badge" class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-train-red text-white">Lập biên bản mới</span>
+          <h3 id="record-modal-title" class="font-serif font-bold text-xl gold-foil mt-1">Ghi Nhận Vi Phạm Nhân Viên</h3>
+        </div>
+        <button type="button" onclick="closeRecordModal()" class="w-9 h-9 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-train-red">✕</button>
+      </div>
+
+      <!-- BƯỚC 1: CHỌN NHÂN VIÊN (ĐƯỢC TÍCH NHIỀU NGƯỜI CÙNG LÚC) -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">1. Chọn nhân viên vi phạm <span id="multi-select-hint" class="text-[10px] font-normal text-[#F7EFE1]/70">(Tích chọn 1 hoặc nhiều người)</span></label>
+          <button type="button" id="select-all-staff-btn" onclick="toggleSelectAllStaff()" class="text-[11px] font-bold text-[#F3CB69] bg-[#F3CB69]/15 px-2.5 py-0.5 rounded-lg border border-[#F3CB69]/35">Chọn tất cả</button>
+        </div>
+        <div id="modal-staff-selector" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <!-- Render động danh sách nhân viên để tích -->
+        </div>
+      </div>
+
+      <!-- BƯỚC 2: CHỌN LỖI VI PHẠM -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-1.5">2. Chọn lỗi vi phạm</label>
+        <select id="violation-select" onchange="onViolationTypeChange()" class="w-full px-3.5 py-3 rounded-xl bg-[#1C090C] border border-[#F3CB69]/45 text-sm font-bold text-[#F7EFE1] focus:outline-none focus:border-[#F3CB69]">
+          <!-- Render động 17 lỗi -->
+        </select>
+
+        <!-- Ô nhập tên lỗi cụ thể nếu chọn "Khác" -->
+        <div id="custom-violation-wrap" class="hidden mt-2.5">
+          <label class="block text-[11px] font-bold text-[#F3CB69] mb-1">Nhập tên lỗi vi phạm cụ thể *</label>
+          <input type="text" id="custom-violation-input" placeholder="Ví dụ: Làm vỡ ly pha chế, đi sai đồng phục..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/40 text-sm text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69]">
+        </div>
+      </div>
+
+      <!-- BƯỚC 3: NHẬP SỐ PHÚT (NẾU MUỘN/NGHỈ QUÁ GIỜ) HOẶC NHẬP TIỀN PHẠT (100 = 100.000₫) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-black/40 border border-[#F3CB69]/30">
+        <!-- Cột nhập số phút (Chỉ hiện với 2 lỗi tính theo phút) -->
+        <div id="minutes-input-box" class="hidden">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-1">Số phút vi phạm (× 5.000₫/phút)</label>
+          <div class="relative flex items-center">
+            <input type="number" id="minutes-input" min="1" step="1" oninput="calculateFineFromMinutes()" placeholder="Nhập số phút..." class="w-full pl-3.5 pr-14 py-2.5 rounded-xl bg-[#1A0709] border border-[#F3CB69]/50 text-base font-extrabold text-[#F3CB69] focus:outline-none">
+            <span class="absolute right-3.5 text-xs font-bold text-[#F7EFE1]/70">phút</span>
+          </div>
+          <p class="text-[11px] text-[#F7EFE1]/65 mt-1">Tự động nhân: <strong class="text-[#F3CB69]">5.000₫</strong> / 1 phút</p>
+        </div>
+
+        <!-- Cột nhập mức tiền phạt (Gõ 100 -> hiểu là 100.000₫) -->
+        <div id="fine-input-box" class="sm:col-span-2">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-[#F3CB69]">Mức phạt / 1 người (Gõ 100 = 100.000₫)</label>
+          </div>
+          <div class="relative flex items-center">
+            <input type="number" id="fine-thousand-input" min="0" step="1" oninput="updateFinePreview()" placeholder="Ví dụ: 50, 100, 200..." class="w-full pl-3.5 pr-20 py-2.5 rounded-xl bg-[#1A0709] border border-[#F3CB69]/50 text-base font-extrabold text-[#F3CB69] focus:outline-none">
+            <span class="absolute right-3.5 text-xs font-extrabold text-[#F3CB69]">.000₫</span>
+          </div>
+          <!-- Gợi ý mức phạt nhanh -->
+          <div id="quick-fine-pills" class="flex items-center gap-1.5 mt-2 flex-wrap">
+            <span class="text-[10px] text-[#F7EFE1]/60">Chọn nhanh:</span>
+            <button type="button" onclick="setQuickFine(20)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">20k</button>
+            <button type="button" onclick="setQuickFine(50)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">50k</button>
+            <button type="button" onclick="setQuickFine(100)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">100k</button>
+            <button type="button" onclick="setQuickFine(200)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">200k</button>
+            <button type="button" onclick="setQuickFine(500)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-[#F3CB69]/25 text-[11px] font-bold text-[#F3CB69] border border-[#F3CB69]/30">500k</button>
+          </div>
+        </div>
+
+        <!-- Hiển thị quy đổi tiền phạt chuẩn xác -->
+        <div class="sm:col-span-2 pt-2 border-t border-white/10 flex items-center justify-between">
+          <span class="text-xs text-[#F7EFE1]/75">Thành tiền quy đổi:</span>
+          <div class="text-right">
+            <span id="fine-preview-amount" class="text-lg font-extrabold text-[#F3CB69]">0₫</span>
+            <span id="fine-preview-multi-note" class="block text-[10px] text-[#FF8589] font-semibold"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 4: THỜI GIAN GHI NHẬN & GHI CHÚ ĐẦY ĐỦ -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-1">⏰ Thời gian vi phạm (Tự lấy giờ thực)</label>
+          <input type="datetime-local" step="1" id="record-datetime-input" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/35 text-xs font-bold text-[#F7EFE1] focus:outline-none focus:border-[#F3CB69]">
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#F3CB69] mb-1">📝 Ghi chú chi tiết</label>
+          <input type="text" id="record-note-input" placeholder="Nhập ca làm, lý do, bàn số mấy..." class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/35 text-xs text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69]">
+        </div>
+      </div>
+
+      <!-- NÚT LƯU BIÊN BẢN -->
+      <div class="grid grid-cols-3 gap-2.5 pt-2 pb-3">
+        <button type="button" onclick="closeRecordModal()" class="col-span-1 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-bold text-white/90">
+          Hủy
+        </button>
+        <button type="button" onclick="saveViolationRecord()" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-[#E52932] to-[#9E1419] hover:brightness-110 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-train-red/35 active:scale-[0.98] transition-all">
+          ✓ Lưu Biên Bản Phạt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 2: QUẢN LÝ & BỔ SUNG NHÂN VIÊN
+       ======================================================= -->
+  <div id="staff-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" onclick="closeStaffModal()">
+    <div class="bg-[#240B0F] border border-[#F3CB69]/50 rounded-2xl p-5 w-full max-w-md shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-[#F3CB69]/25 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#F3CB69]">Nhân sự quán</span>
+          <h3 class="font-serif font-bold text-lg text-[#F7EFE1]">Danh Sách & Bổ Sung Nhân Viên</h3>
+        </div>
+        <button type="button" onclick="closeStaffModal()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-train-red">✕</button>
+      </div>
+
+      <!-- Form thêm nhân viên mới -->
+      <form onsubmit="addNewStaff(event)" class="flex gap-2">
+        <input type="text" id="new-staff-name" required placeholder="Nhập tên nhân viên mới..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#F3CB69]/40 text-sm text-[#F7EFE1] placeholder-[#F7EFE1]/40 focus:outline-none focus:border-[#F3CB69]">
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F3CB69] to-[#D49B2A] text-xs font-extrabold text-[#1A0709] shadow-md active:scale-95 transition-all whitespace-nowrap">
+          + Thêm NV
+        </button>
+      </form>
+
+      <!-- Danh sách nhân viên hiện tại -->
+      <div class="space-y-2 max-h-64 overflow-y-auto no-scrollbar">
+        <p class="text-[11px] font-bold uppercase text-[#F7EFE1]/60">Danh sách đang hoạt động:</p>
+        <div id="manage-staff-list" class="space-y-1.5">
+          <!-- Render động -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL 3: XUẤT BÁO CÁO RA GOOGLE TRANG TÍNH (GOOGLE SHEETS)
+       ======================================================= -->
+  <div id="export-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden" onclick="closeExportModal()">
+    <div class="bg-[#240B0F] border border-[#F3CB69]/50 rounded-2xl p-5 w-full max-w-md shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-[#F3CB69]/25 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#F3CB69]">Báo cáo thống kê</span>
+          <h3 class="font-serif font-bold text-lg text-[#F7EFE1]">Xuất File Cho Google Trang Tính</h3>
+        </div>
+        <button type="button" onclick="closeExportModal()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-train-red">✕</button>
+      </div>
+
+      <p class="text-xs text-[#F7EFE1]/85 leading-relaxed">
+        Hệ thống sẽ xuất toàn bộ danh sách vi phạm & bảng tổng hợp tiền phạt từng nhân viên của kỳ đang chọn (<strong id="export-period-label" class="text-[#F3CB69]">--</strong>) theo định dạng chuẩn tiếng Việt có dấu mở trực tiếp trên <strong>Google Trang tính (Google Sheets)</strong>.
+      </p>
+
+      <div class="space-y-2.5">
+        <button type="button" onclick="exportToGoogleSheetsCSV()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#16A34A] to-[#15803D] hover:brightness-110 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 border border-emerald-300/40">
+          <span>📥</span> Tải file báo cáo (.CSV chuẩn Google Sheets)
+        </button>
+
+        <button type="button" onclick="copyAndOpenGoogleSheets()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#F3CB69] to-[#D49B2A] hover:brightness-110 text-[#1A0709] font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+          <span>📋</span> Copy bảng & Mở ngay Google Trang tính
+        </button>
+      </div>
+
+      <p class="text-[11px] text-[#F7EFE1]/60 text-center">
+        Mẹo: Khi bấm "Copy bảng & Mở ngay Google Trang tính", bạn chỉ cần nhấn <strong>Ctrl+V</strong> (hoặc Dán) vào ô A1 là tự chia cột chuẩn!
+      </p>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO NHANH -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-full bg-[#1C090C] border border-[#F3CB69] text-xs font-bold text-[#F3CB69] shadow-2xl whitespace-nowrap">
+    Đã lưu!
+  </div>
+
+  <script>
+    // =======================================================
+    // 1. CẤU HÌNH DANH SÁCH LỖI & DỮ LIỆU MẶC ĐỊNH
+    // =======================================================
+    const VIOLATION_TYPES = [
+      { id: 'late', name: 'Đi làm muộn', perMinute: 5000 },
+      { id: 'over_break', name: 'Nghỉ ngơi quá thời gian cho phép', perMinute: 5000 },
+      { id: 'no_bill', name: 'Không in bill cho khách khi thanh toán', perMinute: 0 },
+      { id: 'absent_no_reason', name: 'Tự ý nghỉ làm không lý do', perMinute: 0 },
+      { id: 'personal_phone', name: 'Dùng điện thoại làm việc riêng trong giờ làm', perMinute: 0 },
+      { id: 'no_cleaning', name: 'Không dọn dẹp', perMinute: 0 },
+      { id: 'no_order', name: 'Không order đồ', perMinute: 0 },
+      { id: 'no_fill_beer', name: 'Không fill bia', perMinute: 0 },
+      { id: 'take_food_drink', name: 'Tự ý lấy nước/ đồ ăn trong quán ăn uống', perMinute: 0 },
+      { id: 'no_put_away_order', name: 'Không cất đồ order', perMinute: 0 },
+      { id: 'no_clear_table', name: 'Không dọn bàn khi khách ra về', perMinute: 0 },
+      { id: 'unauthorized_discount', name: 'Tự ý giảm giá', perMinute: 0 },
+      { id: 'forgot_power_water', name: 'Quên tắt thiết bị điện/nước lúc hết ca hoặc nghỉ', perMinute: 0 },
+      { id: 'take_cash', name: 'Tự ý lấy tiền két chi tiêu', perMinute: 0 },
+      { id: 'fighting', name: 'Đánh nhau', perMinute: 0 },
+      { id: 'no_greet_guest', name: 'Không vẫy khách', perMinute: 0 },
+      { id: 'other', name: 'Khác', perMinute: 0 }
+    ];
+
+    const DEFAULT_STAFF = ['Nguyên', 'Tuấn', 'Lợi'];
+    const STORAGE_STAFF_KEY = 'train1881_staff_list_v1';
+    const STORAGE_RECORDS_KEY = 'train1881_violation_records_v1';
+
+    let staffList = [];
+    let violationRecords = [];
+    let selectedStaffForForm = [];
+    let editingRecordId = null;
+    let activeStaffFilter = 'ALL';
+
+    // =======================================================
+    // 2. ĐỒNG HỒ THỜI GIAN THỰC (CÓ GIÂY) Ở GÓC TRÊN BÊN PHẢI
+    // =======================================================
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const timeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+      const days = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+      const dateStr = `${days[now.getDay()]}, ${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}/${now.getFullYear()}`;
+
+      const timeEl = document.getElementById('live-clock-time');
+      const dateEl = document.getElementById('live-clock-date');
+      if (timeEl) timeEl.innerText = timeStr;
+      if (dateEl) dateEl.innerText = dateStr;
+    }
+
+    function getCurrentDateTimeLocalString(dateObj = new Date()) {
+      return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}T${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}:${pad2(dateObj.getSeconds())}`;
+    }
+
+    function formatCurrencyVND(amount) {
+      return Number(amount || 0).toLocaleString('vi-VN') + '₫';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.innerText = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    // =======================================================
+    // 3. KHỞI TẠO & LƯU TRỮ DỮ LIỆU
+    // =======================================================
+    function loadData() {
+      try {
+        const savedStaff = JSON.parse(localStorage.getItem(STORAGE_STAFF_KEY));
+        staffList = Array.isArray(savedStaff) && savedStaff.length > 0 ? savedStaff : [...DEFAULT_STAFF];
+      } catch (e) {
+        staffList = [...DEFAULT_STAFF];
+      }
+
+      try {
+        const savedRecords = JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY));
+        violationRecords = Array.isArray(savedRecords) ? savedRecords : [];
+      } catch (e) {
+        violationRecords = [];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_STAFF_KEY, JSON.stringify(staffList));
+      localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(violationRecords));
+    }
+
+    function populateViolationSelect() {
+      const select = document.getElementById('violation-select');
+      select.innerHTML = VIOLATION_TYPES.map(v => {
+        const tag = v.perMinute > 0 ? ' (Tự nhân 5.000₫/phút)' : '';
+        return `<option value="${v.id}">${v.name}${tag}</option>`;
+      }).join('');
+    }
+
+    // =======================================================
+    // 4. BỘ LỌC THÁNG / NGÀY / TÌM KIẾM & RENDER BẢNG ĐIỀU KHIỂN
+    // =======================================================
+    function resetFiltersToCurrentMonth() {
+      const now = new Date();
+      const monthStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+      document.getElementById('filter-month').value = monthStr;
+      document.getElementById('filter-date').value = '';
+      document.getElementById('clear-date-btn').classList.add('hidden');
+      document.getElementById('filter-search').value = '';
+      activeStaffFilter = 'ALL';
+      renderDashboard();
+    }
+
+    function onMonthFilterChange() {
+      document.getElementById('filter-date').value = '';
+      document.getElementById('clear-date-btn').classList.add('hidden');
+      renderDashboard();
+    }
+
+    function onDateFilterChange() {
+      const dateVal = document.getElementById('filter-date').value;
+      const clearBtn = document.getElementById('clear-date-btn');
+      if (dateVal) {
+        clearBtn.classList.remove('hidden');
+        document.getElementById('filter-month').value = dateVal.slice(0, 7);
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderDashboard();
+    }
+
+    function clearDateFilter() {
+      document.getElementById('filter-date').value = '';
+      document.getElementById('clear-date-btn').classList.add('hidden');
+      renderDashboard();
+    }
+
+    function setStaffFilter(staffName) {
+      activeStaffFilter = (activeStaffFilter === staffName) ? 'ALL' : staffName;
+      renderDashboard();
+    }
+
+    function getFilteredRecords(ignoreStaffFilter = false) {
+      const monthVal = document.getElementById('filter-month').value;
+      const dateVal = document.getElementById('filter-date').value;
+      const searchVal = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      return violationRecords
+        .filter(rec => {
+          const recDate = rec.datetime.slice(0, 10);
+          const recMonth = rec.datetime.slice(0, 7);
+
+          if (dateVal) {
+            if (recDate !== dateVal) return false;
+          } else if (monthVal) {
+            if (recMonth !== monthVal) return false;
+          }
+
+          if (!ignoreStaffFilter && activeStaffFilter !== 'ALL' && rec.staffName !== activeStaffFilter) {
+            return false;
+          }
+
+          if (searchVal) {
+            const haystack = `${rec.staffName} ${rec.violationName} ${rec.note || ''}`.toLowerCase();
+            if (!haystack.includes(searchVal)) return false;
+          }
+
+          return true;
+        })
+        .sort((a, b) => b.datetime.localeCompare(a.datetime));
+    }
+
+    function renderDashboard() {
+      const periodRecordsAllStaff = getFilteredRecords(true);
+      const displayRecords = getFilteredRecords(false);
+
+      // Tính tổng quỹ phạt kỳ lọc
+      const totalPeriodAmount = periodRecordsAllStaff.reduce((sum, r) => sum + (Number(r.fineAmount) || 0), 0);
+      document.getElementById('total-period-fine').innerText = formatCurrencyVND(totalPeriodAmount);
+
+      // Render thẻ tổng hợp từng nhân viên
+      const summaryGrid = document.getElementById('staff-summary-grid');
+      const allNames = Array.from(new Set([...staffList, ...periodRecordsAllStaff.map(r => r.staffName)]));
+
+      summaryGrid.innerHTML = allNames.map(name => {
+        const personRecs = periodRecordsAllStaff.filter(r => r.staffName === name);
+        const totalFine = personRecs.reduce((s, r) => s + (Number(r.fineAmount) || 0), 0);
+        const isSelected = activeStaffFilter === name;
+
+        return `
+          <div onclick="setStaffFilter('${name.replace(/'/g, "\\'")}')" class="glass-card p-3 cursor-pointer select-none ${isSelected ? 'ring-2 ring-[#F3CB69] bg-train-crimson/60' : ''}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm text-[#F7EFE1] truncate">👤 ${name}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${personRecs.length > 0 ? 'bg-train-red/30 text-[#FF8589] border border-train-red/40' : 'bg-white/10 text-white/50'}">
+                ${personRecs.length} lỗi
+              </span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="text-[10px] uppercase text-[#F7EFE1]/55">Tổng phạt:</span>
+              <span class="font-display font-bold text-base sm:text-lg ${totalFine > 0 ? 'text-[#F3CB69]' : 'text-white/40'}">
+                ${formatCurrencyVND(totalFine)}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('clear-staff-filter-btn').classList.toggle('hidden', activeStaffFilter === 'ALL');
+      document.getElementById('record-count-badge').innerText = `${displayRecords.length} bản ghi`;
+
+      // Render danh sách lịch sử vi phạm
+      const listEl = document.getElementById('records-list');
+      if (displayRecords.length === 0) {
+        listEl.innerHTML = `
+          <div class="glass-card p-8 text-center">
+            <p class="text-sm font-bold text-[#F7EFE1]/70">Chưa có bản ghi vi phạm nào trong khoảng thời gian này</p>
+            <p class="text-xs text-[#F7EFE1]/45 mt-1">Bấm nút "＋ Ghi lỗi / Phạt nhanh" phía trên để lập biên bản</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = displayRecords.map(rec => {
+        const [dPart, tPart] = rec.datetime.split('T');
+        const [yyyy, mm, dd] = dPart.split('-');
+        const formattedDateTime = `${tPart || '00:00:00'} • ${dd}/${mm}/${yyyy}`;
+        const minuteBadge = rec.minutes > 0
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#F3CB69]/20 text-[#F3CB69] border border-[#F3CB69]/40">⏱ ${rec.minutes} phút (×5k)</span>`
+          : '';
+        const noteHtml = rec.note
+          ? `<p class="text-xs text-[#F7EFE1]/80 mt-2 bg-black/35 px-2.5 py-1.5 rounded-lg border border-white/10">📝 ${escapeHtml(rec.note)}</p>`
+          : '';
+
+        return `
+          <div class="glass-card p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#E52932] to-[#9E1419] text-white shadow">
+                    👤 ${escapeHtml(rec.staffName)}
+                  </span>
+                  <span class="text-[11px] font-mono text-[#F7EFE1]/65">${formattedDateTime}</span>
+                  ${minuteBadge}
+                </div>
+                <h3 class="font-bold text-sm sm:text-base text-[#F7EFE1] leading-snug mt-1">
+                  ${escapeHtml(rec.violationName)}
+                </h3>
+              </div>
+
+              <div class="text-right shrink-0">
+                <div class="font-display font-bold text-lg text-[#F3CB69] leading-none">
+                  ${formatCurrencyVND(rec.fineAmount)}
+                </div>
+                <div class="flex items-center justify-end gap-1.5 mt-2">
+                  <button type="button" onclick="openEditRecordModal('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-[#F3CB69]/25 border border-white/15 text-[11px] font-bold text-[#F3CB69]">
+                    ✏️ Sửa
+                  </button>
+                  <button type="button" onclick="deleteRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-train-red/20 hover:bg-train-red border border-train-red/40 text-[11px] font-bold text-white">
+                    🗑️ Xóa
+                  </button>
+                </div>
+              </div>
+            </div>
+            ${noteHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =======================================================
+    // 5. MODAL GHI PHẠT NHANH (TÍCH NHIỀU NHÂN VIÊN) & SỬA LỖI
+    // =======================================================
+    function renderModalStaffSelector() {
+      const container = document.getElementById('modal-staff-selector');
+      container.innerHTML = staffList.map(name => {
+        const isChecked = selectedStaffForForm.includes(name);
+        return `
+          <div onclick="toggleStaffSelection('${name.replace(/'/g, "\\'")}')" class="staff-chip ${isChecked ? 'selected' : ''} px-3 py-2.5 rounded-xl cursor-pointer flex items-center justify-between gap-2 select-none">
+            <span class="font-bold text-sm text-[#F7EFE1] truncate">${escapeHtml(name)}</span>
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold ${isChecked ? 'bg-[#F3CB69] text-[#1A0709]' : 'bg-black/40 border border-white/25 text-transparent'}">✓</span>
+          </div>
+        `;
+      }).join('');
+      updateFinePreview();
+    }
+
+    function toggleStaffSelection(name) {
+      if (editingRecordId) {
+        selectedStaffForForm = [name];
+      } else {
+        if (selectedStaffForForm.includes(name)) {
+          selectedStaffForForm = selectedStaffForForm.filter(n => n !== name);
+        } else {
+          selectedStaffForForm.push(name);
+        }
+      }
+      renderModalStaffSelector();
+    }
+
+    function toggleSelectAllStaff() {
+      if (editingRecordId) return;
+      if (selectedStaffForForm.length === staffList.length) {
+        selectedStaffForForm = [];
+      } else {
+        selectedStaffForForm = [...staffList];
+      }
+      renderModalStaffSelector();
+    }
+
+    function openRecordModal() {
+      editingRecordId = null;
+      selectedStaffForForm = [];
+      document.getElementById('record-modal-badge').innerText = 'Lập biên bản mới';
+      document.getElementById('record-modal-title').innerText = 'Ghi Nhận Vi Phạm Nhân Viên';
+      document.getElementById('multi-select-hint').innerText = '(Tích chọn 1 hoặc nhiều người)';
+      document.getElementById('select-all-staff-btn').classList.remove('hidden');
+
+      document.getElementById('violation-select').value = VIOLATION_TYPES[0].id;
+      document.getElementById('custom-violation-input').value = '';
+      document.getElementById('minutes-input').value = '';
+      document.getElementById('fine-thousand-input').value = '';
+      document.getElementById('record-note-input').value = '';
+      document.getElementById('record-datetime-input').value = getCurrentDateTimeLocalString(new Date());
+
+      renderModalStaffSelector();
+      onViolationTypeChange();
+
+      document.getElementById('record-overlay').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('record-sheet').classList.remove('sheet-closed');
+        document.getElementById('record-sheet').classList.add('sheet-open');
+      }, 10);
+    }
+
+    function openEditRecordModal(recordId) {
+      const rec = violationRecords.find(r => r.id === recordId);
+      if (!rec) return;
+
+      editingRecordId = recordId;
+      selectedStaffForForm = [rec.staffName];
+
+      document.getElementById('record-modal-badge').innerText = 'Chỉnh sửa biên bản';
+      document.getElementById('record-modal-title').innerText = 'Sửa Thông Tin Vi Phạm';
+      document.getElementById('multi-select-hint').innerText = '(Chọn 1 nhân viên cho bản ghi này)';
+      document.getElementById('select-all-staff-btn').classList.add('hidden');
+
+      const matchedType = VIOLATION_TYPES.find(v => v.id === rec.violationId) ? rec.violationId : 'other';
+      document.getElementById('violation-select').value = matchedType;
+      document.getElementById('custom-violation-input').value = matchedType === 'other' ? rec.violationName : '';
+      document.getElementById('minutes-input').value = rec.minutes > 0 ? rec.minutes : '';
+      document.getElementById('fine-thousand-input').value = Math.round((rec.fineAmount || 0) / 1000);
+      document.getElementById('record-datetime-input').value = rec.datetime;
+      document.getElementById('record-note-input').value = rec.note || '';
+
+      renderModalStaffSelector();
+      onViolationTypeChange(true);
+      updateFinePreview();
+
+      document.getElementById('record-overlay').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('record-sheet').classList.remove('sheet-closed');
+        document.getElementById('record-sheet').classList.add('sheet-open');
+      }, 10);
+    }
+
+    function closeRecordModal() {
+      document.getElementById('record-sheet').classList.remove('sheet-open');
+      document.getElementById('record-sheet').classList.add('sheet-closed');
+      setTimeout(() => {
+        document.getElementById('record-overlay').classList.add('hidden');
+      }, 280);
+    }
+
+    function onViolationTypeChange(keepExistingFine = false) {
+      const vId = document.getElementById('violation-select').value;
+      const vObj = VIOLATION_TYPES.find(v => v.id === vId);
+
+      const customWrap = document.getElementById('custom-violation-wrap');
+      const minutesBox = document.getElementById('minutes-input-box');
+      const fineBox = document.getElementById('fine-input-box');
+      const quickPills = document.getElementById('quick-fine-pills');
+
+      customWrap.classList.toggle('hidden', vId !== 'other');
+
+      if (vObj && vObj.perMinute > 0) {
+        minutesBox.classList.remove('hidden');
+        fineBox.classList.remove('sm:col-span-2');
+        quickPills.classList.add('hidden');
+        if (!keepExistingFine) {
+          document.getElementById('minutes-input').value = '';
+          document.getElementById('fine-thousand-input').value = '';
+        }
+      } else {
+        minutesBox.classList.add('hidden');
+        fineBox.classList.add('sm:col-span-2');
+        quickPills.classList.remove('hidden');
+        if (!keepExistingFine) {
+          document.getElementById('minutes-input').value = '';
+        }
+      }
+      updateFinePreview();
+    }
+
+    function calculateFineFromMinutes() {
+      const mins = parseFloat(document.getElementById('minutes-input').value) || 0;
+      const totalVND = Math.max(0, Math.round(mins * 5000));
+      document.getElementById('fine-thousand-input').value = totalVND > 0 ? (totalVND / 1000) : '';
+      updateFinePreview();
+    }
+
+    function setQuickFine(thousandVal) {
+      document.getElementById('fine-thousand-input').value = thousandVal;
+      updateFinePreview();
+    }
+
+    function updateFinePreview() {
+      const thousandVal = parseFloat(document.getElementById('fine-thousand-input').value) || 0;
+      const singleFineVND = Math.max(0, Math.round(thousandVal * 1000));
+      const countPeople = selectedStaffForForm.length;
+
+      document.getElementById('fine-preview-amount').innerText = formatCurrencyVND(singleFineVND);
+
+      const multiNote = document.getElementById('fine-preview-multi-note');
+      if (countPeople > 1 && singleFineVND > 0) {
+        multiNote.innerText = `Đang chọn ${countPeople} người → Tổng cộng ${formatCurrencyVND(singleFineVND * countPeople)}`;
+      } else if (countPeople > 1) {
+        multiNote.innerText = `Đang chọn ${countPeople} nhân viên`;
+      } else {
+        multiNote.innerText = '';
+      }
+    }
+
+    function saveViolationRecord() {
+      if (selectedStaffForForm.length === 0) {
+        alert('Vui lòng tích chọn ít nhất 1 nhân viên vi phạm!');
+        return;
+      }
+
+      const vId = document.getElementById('violation-select').value;
+      const vObj = VIOLATION_TYPES.find(v => v.id === vId);
+      let violationName = vObj ? vObj.name : 'Vi phạm nội quy';
+
+      if (vId === 'other') {
+        const customName = document.getElementById('custom-violation-input').value.trim();
+        if (!customName) {
+          alert('Vui lòng nhập tên lỗi vi phạm cụ thể cho mục "Khác"!');
+          document.getElementById('custom-violation-input').focus();
+          return;
+        }
+        violationName = customName;
+      }
+
+      const minutes = (vObj && vObj.perMinute > 0) ? (parseInt(document.getElementById('minutes-input').value, 10) || 0) : 0;
+      if (vObj && vObj.perMinute > 0 && minutes <= 0) {
+        alert('Vui lòng nhập số phút vi phạm (hệ thống tự nhân 5.000₫/phút)!');
+        document.getElementById('minutes-input').focus();
+        return;
+      }
+
+      const thousandVal = parseFloat(document.getElementById('fine-thousand-input').value);
+      if (isNaN(thousandVal) || thousandVal < 0) {
+        alert('Vui lòng nhập mức tiền phạt hợp lệ (ví dụ: 100 = 100.000₫)!');
+        document.getElementById('fine-thousand-input').focus();
+        return;
+      }
+
+      const fineAmount = Math.round(thousandVal * 1000);
+      const datetime = document.getElementById('record-datetime-input').value || getCurrentDateTimeLocalString(new Date());
+      const note = document.getElementById('record-note-input').value.trim();
+
+      if (editingRecordId) {
+        const idx = violationRecords.findIndex(r => r.id === editingRecordId);
+        if (idx !== -1) {
+          violationRecords[idx] = {
+            ...violationRecords[idx],
+            staffName: selectedStaffForForm[0],
+            violationId: vId,
+            violationName,
+            minutes,
+            fineAmount,
+            datetime,
+            note
+          };
+        }
+        showToast('✓ Đã cập nhật biên bản vi phạm!');
+      } else {
+        selectedStaffForForm.forEach((staffName, i) => {
+          violationRecords.unshift({
+            id: `rec_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+            staffName,
+            violationId: vId,
+            violationName,
+            minutes,
+            fineAmount,
+            datetime,
+            note
+          });
+        });
+        showToast(`✓ Đã lưu biên bản cho ${selectedStaffForForm.length} nhân viên!`);
+      }
+
+      saveData();
+      closeRecordModal();
+      renderDashboard();
+    }
+
+    function deleteRecord(recordId) {
+      const rec = violationRecords.find(r => r.id === recordId);
+      if (!rec) return;
+      if (!confirm(`Xóa lỗi "${rec.violationName}" (${formatCurrencyVND(rec.fineAmount)}) của nhân viên ${rec.staffName}?`)) {
+        return;
+      }
+      violationRecords = violationRecords.filter(r => r.id !== recordId);
+      saveData();
+      renderDashboard();
+      showToast('🗑️ Đã xóa bản ghi vi phạm');
+    }
+
+    // =======================================================
+    // 6. QUẢN LÝ BỔ SUNG / XÓA NHÂN VIÊN
+    // =======================================================
+    function openStaffModal() {
+      renderManageStaffList();
+      document.getElementById('staff-modal').classList.remove('hidden');
+    }
+
+    function closeStaffModal() {
+      document.getElementById('staff-modal').classList.add('hidden');
+    }
+
+    function renderManageStaffList() {
+      const container = document.getElementById('manage-staff-list');
+      container.innerHTML = staffList.map(name => `
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#F3CB69]/25">
+          <span class="font-bold text-sm text-[#F7EFE1]">👤 ${escapeHtml(name)}</span>
+          <button type="button" onclick="removeStaff('${name.replace(/'/g, "\\'")}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-train-red/20 hover:bg-train-red text-white border border-train-red/40">
+            Xóa
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addNewStaff(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-staff-name');
+      const name = input.value.trim();
+      if (!name) return;
+
+      if (staffList.some(s => s.toLowerCase() === name.toLowerCase())) {
+        alert('Tên nhân viên này đã có trong danh sách!');
+        return;
+      }
+
+      staffList.push(name);
+      saveData();
+      input.value = '';
+      renderManageStaffList();
+      renderDashboard();
+      showToast(`✓ Đã thêm nhân viên "${name}"`);
+    }
+
+    function removeStaff(name) {
+      if (staffList.length <= 1) {
+        alert('Cần giữ lại ít nhất 1 nhân viên trong danh sách!');
+        return;
+      }
+      if (!confirm(`Xóa nhân viên "${name}" khỏi danh sách chọn nhanh? (Các lịch sử phạt cũ vẫn được giữ nguyên)`)) {
+        return;
+      }
+      staffList = staffList.filter(s => s !== name);
+      if (activeStaffFilter === name) activeStaffFilter = 'ALL';
+      saveData();
+      renderManageStaffList();
+      renderDashboard();
+      showToast(`Đã xóa "${name}" khỏi danh sách`);
+    }
+
+    // =======================================================
+    // 7. XUẤT BÁO CÁO RA GOOGLE TRANG TÍNH (GOOGLE SHEETS)
+    // =======================================================
+    function openExportModal() {
+      const dateVal = document.getElementById('filter-date').value;
+      const monthVal = document.getElementById('filter-month').value;
+      const label = dateVal ? `Ngày ${dateVal.split('-').reverse().join('/')}` : `Tháng ${monthVal.split('-').reverse().join('/')}`;
+      document.getElementById('export-period-label').innerText = label;
+      document.getElementById('export-modal').classList.remove('hidden');
+    }
+
+    function closeExportModal() {
+      document.getElementById('export-modal').classList.add('hidden');
+    }
+
+    function buildReportRows() {
+      const records = getFilteredRecords(false).slice().reverse();
+      const rows = [
+        ['STT', 'Ngày', 'Giờ:Phút:Giây', 'Nhân viên', 'Lỗi vi phạm', 'Số phút', 'Tiền phạt (VNĐ)', 'Ghi chú']
+      ];
+
+      records.forEach((rec, index) => {
+        const [dPart, tPart] = rec.datetime.split('T');
+        const [yyyy, mm, dd] = dPart.split('-');
+        rows.push([
+          index + 1,
+          `${dd}/${mm}/${yyyy}`,
+          tPart || '00:00:00',
+          rec.staffName,
+          rec.violationName,
+          rec.minutes > 0 ? rec.minutes : 0,
+          rec.fineAmount,
+          rec.note || ''
+        ]);
+      });
+
+      rows.push([]);
+      rows.push(['TỔNG HỢP TIỀN PHẠT TỪNG NHÂN VIÊN', '', '', '', '', '', '', '']);
+      rows.push(['Nhân viên', 'Số lần vi phạm', 'Tổng tiền phạt (VNĐ)', '', '', '', '', '']);
+
+      const allNames = Array.from(new Set([...staffList, ...records.map(r => r.staffName)]));
+      let grandTotal = 0;
+      allNames.forEach(name => {
+        const pRecs = records.filter(r => r.staffName === name);
+        const sumFine = pRecs.reduce((s, r) => s + (Number(r.fineAmount) || 0), 0);
+        grandTotal += sumFine;
+        rows.push([name, pRecs.length, sumFine, '', '', '', '', '']);
+      });
+      rows.push(['TỔNG CỘNG TOÀN QUÁN', records.length, grandTotal, '', '', '', '', '']);
+
+      return rows;
+    }
+
+    function exportToGoogleSheetsCSV() {
+      const rows = buildReportRows();
+      const csvContent = '\uFEFF' + rows.map(row =>
+        row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+      ).join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const dateVal = document.getElementById('filter-date').value;
+      const monthVal = document.getElementById('filter-month').value;
+      const fileTag = dateVal || monthVal || 'baocao';
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `TheTrain1881_PhatNhanVien_${fileTag}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      closeExportModal();
+      showToast('📊 Đã tải file báo cáo chuẩn Google Sheets!');
+    }
+
+    async function copyAndOpenGoogleSheets() {
+      const rows = buildReportRows();
+      const tsvContent = rows.map(row =>
+        row.map(cell => String(cell).replace(/\t|\n|\r/g, ' ')).join('\t')
+      ).join('\r\n');
+
+      try {
+        await navigator.clipboard.writeText(tsvContent);
+        showToast('📋 Đã copy bảng! Đang mở Google Trang tính...');
+      } catch (e) {
+        showToast('Đang mở Google Trang tính...');
+      }
+
+      closeExportModal();
+      window.open('https://docs.google.com/spreadsheets/create', '_blank');
+    }
+
+    // =======================================================
+    // 8. KHỞI CHẠY HỆ THỐNG
+    // =======================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      populateViolationSelect();
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+      resetFiltersToCurrentMonth();
+    });
+  </script>
+</body>
+</html>
